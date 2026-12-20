@@ -21,6 +21,12 @@ spec:
               memory: 32Mi
           ports:
             - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 10
           image: harbor.kigawa.net/library/renlin-site:main-90bd9813a0723fcaecb5b602ca40529c6259a2fa
           volumeMounts: []
           env: []
